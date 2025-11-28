@@ -1,8 +1,8 @@
 from flask import Flask, render_template, request
-from asteval import Interpreter
+from flask import Flask, render_template, request
+from simpleeval import simple_eval
 
 app = Flask(__name__)
-aeval = Interpreter()
 
 @app.route('/', methods=['GET', 'POST'])
 def calculate():
@@ -10,7 +10,7 @@ def calculate():
     if request.method == 'POST':
         expression = request.form['expression']
         try:
-            result = aeval.eval(expression)
+            result = simple_eval(expression)
         except Exception as e:
             result = f"Error: {e}"
     return render_template('index.html', result=result)
